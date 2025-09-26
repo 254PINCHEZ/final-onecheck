@@ -1,0 +1,195 @@
+/* --- Global Resets & Base Styles --- */
+/* A simple reset for consistent styling */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif; /* A professional, common font */
+    background-color: #f4f7f6; /* Light, subtle background */
+    color: #333; /* Dark gray for text for good contrast */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px; /* Padding for small screens */
+}
+
+/* --- Form Container & Main Form Styles --- */
+
+.form-container {
+    width: 100%;
+    max-width: 600px; /* Set a maximum width for desktop readability */
+    background-color: #ffffff;
+    border-radius: 10px; /* Softly rounded corners */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    padding: 40px;
+}
+
+.contact-form h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #007bff; /* Primary color for the heading */
+    font-size: 2em;
+    font-weight: 600;
+}
+
+/* --- Form Group Styling (Spacing) --- */
+
+.form-group {
+    margin-bottom: 20px; /* Space between different input groups */
+}
+
+/* --- Labels and Required Indicator --- */
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+    font-size: 0.95em;
+}
+
+/* Style the required asterisk */
+label span {
+    color: #dc3545; /* Red color for 'required' marker */
+    font-weight: bold;
+    margin-left: 2px;
+}
+
+/* --- Text Inputs & Textarea Styling --- */
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Focus state for inputs */
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    border-color: #007bff; /* Primary color border on focus */
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); /* Subtle glowing effect */
+    outline: none;
+}
+
+textarea {
+    resize: vertical; /* Allow vertical resizing only */
+}
+
+/* --- Two-Column Layout for First and Last Name --- */
+
+.form-row {
+    display: flex;
+    gap: 20px; /* Space between the two columns */
+}
+
+.form-row .form-group {
+    flex: 1; /* Makes both groups take up equal space */
+    margin-bottom: 0; /* Remove extra margin */
+}
+
+/* --- Radio Button (Query Type) Styling --- */
+
+.query-options {
+    display: flex;
+    gap: 20px;
+    padding: 10px;
+    border: 1px solid #eee; /* Light border around options */
+    border-radius: 6px;
+}
+
+.radio-box {
+    flex: 1; /* Makes each radio box take up equal space */
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+    font-weight: normal; /* Override default label bolding */
+}
+
+.radio-box:hover {
+    background-color: #f0f8ff; /* Light hover effect */
+    border-color: #007bff;
+}
+
+.radio-box input[type="radio"] {
+    margin-right: 10px;
+    /* Custom radio styling can be complex, keeping it simple here */
+    width: auto; /* Revert width for small input */
+    accent-color: #007bff; /* Change the radio button color */
+}
+
+/* --- Checkbox Styling (Consent) --- */
+
+.form-group.checkbox {
+    display: flex;
+    align-items: center;
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
+
+.form-group.checkbox input[type="checkbox"] {
+    width: auto; /* Reset full width */
+    margin-right: 10px;
+    accent-color: #007bff; /* Change the checkbox color */
+}
+
+.form-group.checkbox label {
+    margin-bottom: 0;
+    display: inline;
+    font-weight: normal;
+}
+
+/* --- Submit Button Styling --- */
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.submit-btn:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+.submit-btn:active {
+    transform: translateY(1px); /* Little press effect */
+}
+
+/* --- Media Query for Responsiveness --- */
+
+/* Stack the first/last name fields on smaller screens */
+@media (max-width: 480px) {
+    .form-container {
+        padding: 20px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .query-options {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
